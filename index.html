@@ -1,1 +1,512 @@
 
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perfume Beauty | Мир ароматов</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #fff8f8;
+    color: #543c46;
+}
+
+header {
+    background: linear-gradient(120deg, #f7dce5, #fcebed);
+    padding: 25px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+    color: #a64d70;
+}
+
+nav a {
+    text-decoration: none;
+    color: #704456;
+    margin-left: 20px;
+    font-size: 15px;
+}
+
+nav a:hover {
+    color: #c15d88;
+}
+
+.hero {
+    text-align: center;
+    padding: 90px 20px;
+    background: linear-gradient(135deg, #fae3eb, #fff5f1);
+}
+
+.hero h1 {
+    font-size: 42px;
+    color: #a64d70;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    max-width: 650px;
+    margin: auto;
+    line-height: 1.7;
+}
+
+.main-button {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 14px 35px;
+    background: #bd6b8c;
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    transition: 0.3s;
+}
+
+.main-button:hover {
+    background: #994d6d;
+    transform: translateY(-3px);
+}
+
+section {
+    padding: 65px 8%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 32px;
+    color: #a64d70;
+    margin-bottom: 35px;
+}
+
+.age-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 30px;
+}
+
+.age-card {
+    background: white;
+    padding: 35px;
+    border-radius: 22px;
+    text-align: center;
+    box-shadow: 0 5px 25px #e8cbd5;
+    transition: 0.3s;
+}
+
+.age-card:hover {
+    transform: translateY(-7px);
+}
+
+.age-card .emoji {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.age-card h3 {
+    font-size: 25px;
+    color: #a64d70;
+    margin-bottom: 12px;
+}
+
+.age-card p {
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.age {
+    display: inline-block;
+    background: #f9e6ed;
+    padding: 8px 18px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    color: #a64d70;
+    font-weight: bold;
+}
+
+.choose-button {
+    display: block;
+    border: none;
+    background: #bd6b8c;
+    color: white;
+    padding: 13px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 16px;
+    width: 100%;
+}
+
+.choose-button:hover {
+    background: #994d6d;
+}
+
+.quiz {
+    background: #fcebf0;
+    border-radius: 25px;
+    padding: 35px;
+    max-width: 750px;
+    margin: auto;
+}
+
+.quiz h3 {
+    color: #a64d70;
+    margin-bottom: 20px;
+}
+
+.quiz select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #e6b8c9;
+    border-radius: 12px;
+    margin: 12px 0 20px;
+    background: white;
+    color: #543c46;
+    font-size: 15px;
+}
+
+.result {
+    margin-top: 20px;
+    padding: 20px;
+    background: white;
+    border-radius: 15px;
+    display: none;
+    line-height: 1.7;
+}
+
+.recommendations {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.perfume {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 4px 15px #ead4dc;
+}
+
+.perfume .emoji {
+    font-size: 45px;
+}
+
+.perfume h3 {
+    color: #a64d70;
+    margin: 15px 0 10px;
+}
+
+footer {
+    background: #f3dce5;
+    text-align: center;
+    padding: 30px;
+    color: #704456;
+    line-height: 1.8;
+}
+
+.hidden {
+    display: none;
+}
+
+@media(max-width: 600px) {
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    nav a {
+        margin: 5px;
+        display: inline-block;
+    }
+
+    section {
+        padding: 45px 6%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">♡ Perfume Beauty</div>
+    <nav>
+        <a href="#home">Главная</a>
+        <a href="#ages">Категории</a>
+        <a href="#quiz">Подбор аромата</a>
+        <a href="#about">О нас</a>
+    </nav>
+</header>
+
+<div class="hero" id="home">
+    <h1>Найди свой идеальный аромат ♡</h1>
+    <p>
+        Добро пожаловать в мир парфюмерии!
+        Здесь ты сможешь подобрать аромат,
+        который подчеркнёт твою индивидуальность,
+        настроение и стиль.
+    </p>
+    <a href="#ages" class="main-button">Выбрать категорию</a>
+</div>
+
+<section id="ages">
+    <h2 class="section-title">Выбери свою категорию</h2>
+
+    <div class="age-container">
+
+        <div class="age-card">
+            <div class="emoji">🌸</div>
+            <h3>Для девушек</h3>
+            <div class="age">От 12 до 17 лет</div>
+            <p>
+                Лёгкие, нежные и свежие ароматы.
+                Идеальный выбор для школы,
+                прогулок и повседневной жизни.
+            </p>
+            <button class="choose-button"
+            onclick="showCategory('girls')">
+                Смотреть ароматы
+            </button>
+        </div>
+
+        <div class="age-card">
+            <div class="emoji">🌹</div>
+            <h3>Для женщин</h3>
+            <div class="age">От 18 лет и старше</div>
+            <p>
+                Элегантные, изысканные и
+                запоминающиеся композиции
+                для любого случая.
+            </p>
+            <button class="choose-button"
+            onclick="showCategory('women')">
+                Смотреть ароматы
+            </button>
+        </div>
+
+    </div>
+</section>
+
+<section id="catalog">
+    <h2 class="section-title" id="catalogTitle">
+        Популярные направления ароматов
+    </h2>
+
+    <div id="girls" class="recommendations hidden">
+
+        <div class="perfume">
+            <div class="emoji">🍓</div>
+            <h3>Фруктовый аромат</h3>
+            <p>Клубника, малина, персик.
+            Сочный, лёгкий и радостный аромат.</p>
+        </div>
+
+        <div class="perfume">
+            <div class="emoji">🌷</div>
+            <h3>Цветочный аромат</h3>
+            <p>Роза, пион, жасмин.
+            Нежный и романтичный характер.</p>
+        </div>
+
+        <div class="perfume">
+            <div class="emoji">🍋</div>
+            <h3>Свежий аромат</h3>
+            <p>Цитрусы, зелёный чай и лёгкие
+            водные ноты.</p>
+        </div>
+
+        <div class="perfume">
+            <div class="emoji">🍦</div>
+            <h3>Сладкий аромат</h3>
+            <p>Ваниль и мягкие десертные ноты.
+            Уютный и нежный характер.</p>
+        </div>
+
+    </div>
+
+    <div id="women" class="recommendations hidden">
+
+        <div class="perfume">
+            <div class="emoji">🌹</div>
+            <h3>Элегантный цветочный</h3>
+            <p>Роза, жасмин, ирис.
+            Изысканный и женственный аромат.</p>
+        </div>
+
+        <div class="perfume">
+            <div class="emoji">🍯</div>
+            <h3>Восточный аромат</h3>
+            <p>Амбра, ваниль и пряные ноты.
+            Тёплый и насыщенный характер.</p>
+        </div>
+
+        <div class="perfume">
+            <div class="emoji">✨</div>
+            <h3>Древесный аромат</h3>
+            <p>Сандал, кедр и мускус.
+            Глубокий и выразительный аромат.</p>
+        </div>
+
+        <div class="perfume">
+            <div class="emoji">🍋</div>
+            <h3>Свежий аромат</h3>
+            <p>Бергамот, цитрусы и зелёные ноты.
+            Стильный и лёгкий характер.</p>
+        </div>
+
+    </div>
+</section>
+
+<section id="quiz">
+    <h2 class="section-title">Подбери свой аромат 💗</h2>
+
+    <div class="quiz">
+        <h3>Ответь на несколько вопросов</h3>
+
+        <label>Для кого выбираем парфюм?</label>
+        <select id="person">
+            <option value="girl">Для девушки (12–17 лет)</option>
+            <option value="woman">Для женщины (18+)</option>
+        </select>
+
+        <label>Какие ароматы тебе нравятся?</label>
+        <select id="smell">
+            <option value="sweet">Сладкие и ванильные</option>
+            <option value="flower">Цветочные</option>
+            <option value="fresh">Свежие и цитрусовые</option>
+            <option value="fruit">Фруктовые</option>
+            <option value="wood">Древесные и тёплые</option>
+        </select>
+
+        <label>Для какого случая нужен аромат?</label>
+        <select id="occasion">
+            <option value="daily">На каждый день</option>
+            <option value="date">На свидание</option>
+            <option value="party">На праздник</option>
+            <option value="work">Для работы или учёбы</option>
+        </select>
+
+        <button class="choose-button" onclick="getResult()">
+            Получить рекомендацию ♡
+        </button>
+
+        <div class="result" id="result"></div>
+    </div>
+</section>
+
+<section id="about">
+    <h2 class="section-title">О нашем сайте</h2>
+    <p style="text-align:center; max-width:750px;
+    margin:auto; line-height:1.9;">
+        Perfume Beauty — это пространство для всех,
+        кто любит красивые ароматы.
+        Наша цель — помочь каждой девушке и женщине
+        найти парфюм, который будет отражать её характер,
+        настроение и индивидуальность.
+        <br><br>
+        Помни: возрастные категории условны.
+        Выбирай аромат прежде всего по своим предпочтениям,
+        а не по возрасту. Для чувствительной кожи
+        учитывай состав и используй аромат осторожно.
+    </p>
+</section>
+
+<footer>
+    <h3>♡ Perfume Beauty ♡</h3>
+    <p>Мир ароматов, красоты и женственности</p>
+    <p>© 2026 Perfume Beauty</p>
+</footer>
+
+<script>
+
+function showCategory(category) {
+
+    document.getElementById('girls').classList.add('hidden');
+    document.getElementById('women').classList.add('hidden');
+
+    document.getElementById(category).classList.remove('hidden');
+
+    document.getElementById('catalogTitle').innerText =
+        category === 'girls'
+        ? 'Ароматы для девушек 🌸'
+        : 'Ароматы для женщин 🌹';
+
+    document.getElementById('catalog').scrollIntoView({
+        behavior: 'smooth'
+    });
+}
+
+function getResult() {
+
+    const person = document.getElementById('person').value;
+    const smell = document.getElementById('smell').value;
+    const occasion = document.getElementById('occasion').value;
+
+    const smells = {
+        sweet: {
+            name: 'Сладкий и ванильный аромат 🍦',
+            description: 'Обрати внимание на ваниль, карамель и мягкие гурманские ноты.'
+        },
+        flower: {
+            name: 'Цветочный аромат 🌷',
+            description: 'Тебе подойдут композиции с розой, пионом и жасмином.'
+        },
+        fresh: {
+            name: 'Свежий аромат 🍋',
+            description: 'Попробуй бергамот, цитрусы, зелёный чай и лёгкие водные ноты.'
+        },
+        fruit: {
+            name: 'Фруктовый аромат 🍓',
+            description: 'Тебе могут понравиться ноты персика, малины и груши.'
+        },
+        wood: {
+            name: 'Древесный аромат 🌿',
+            description: 'Обрати внимание на сандал, кедр и мягкие мускусные ноты.'
+        }
+    };
+
+    const occasions = {
+        daily: 'Для повседневного использования выбирай лёгкую концентрацию и умеренное нанесение.',
+        date: 'Для свидания можно выбрать более выразительную, но не слишком насыщенную композицию.',
+        party: 'Для праздника подойдёт аромат с более заметным шлейфом.',
+        work: 'Для работы или учёбы лучше выбирать деликатный аромат.'
+    };
+
+    const ageText = person === 'girl'
+        ? 'Категория: девушки (12–17 лет).'
+        : 'Категория: женщины (18 лет и старше).';
+
+    const result = document.getElementById('result');
+
+    result.innerHTML = `
+        <h3>Твоя рекомендация 💗</h3>
+        <p><b>${ageText}</b></p>
+        <p><b>${smells[smell].name}</b></p>
+        <p>${smells[smell].description}</p>
+        <p>${occasions[occasion]}</p>
+        <br>
+        <p>Совет: перед покупкой попробуй аромат
+        на коже и проверь, комфортно ли тебе с ним.</p>
+    `;
+
+    result.style.display = 'block';
+    result.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+}
+
+</script>
+
+</body>
+</html>
